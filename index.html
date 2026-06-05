@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash M S — Economist & Academic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1714;
+    --ink-2: #4a4540;
+    --ink-3: #8a837a;
+    --paper: #f5f2ed;
+    --paper-2: #ede9e2;
+    --paper-3: #e3ddd5;
+    --accent: #b5451b;
+    --accent-light: #f0d5cb;
+    --gold: #c9963a;
+    --rule: rgba(26,23,20,0.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: var(--paper);
+    border-bottom: 0.5px solid var(--rule);
+    backdrop-filter: blur(8px);
+  }
+  .nav-name {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 72px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 6rem;
+    border-right: 0.5px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--ink-2);
+  }
+  .hero-title {
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: var(--ink-2);
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.5;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 3rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 0.5px solid var(--ink-3);
+    color: var(--ink-2);
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #8f3414; transform: translateY(-1px); }
+  .btn-outline {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: 0.5px solid var(--ink);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 5rem 6rem 5rem 4rem;
+    position: relative;
+  }
+  .hero-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+  .hero-stat {
+    background: var(--paper);
+    padding: 1.5rem;
+  }
+  .hero-stat-num {
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .hero-stat-num sup {
+    font-size: 1rem;
+    vertical-align: super;
+    color: var(--accent);
+  }
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+  .hero-quote {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink-2);
+    line-height: 1.6;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 6rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 4rem;
+    border-bottom: 0.5px solid var(--rule);
+    padding-bottom: 1rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--paper-2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-body p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink-2);
+    margin-bottom: 1.25rem;
+  }
+  .about-body p strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .about-sidebar {}
+  .sidebar-block {
+    margin-bottom: 2.5rem;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .sidebar-item {
+    font-size: 1rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+    padding: 0.35rem 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .sidebar-item:last-child { border-bottom: none; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--paper); }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .exp-item:first-child { border-top: 0.5px solid var(--rule); }
+  .exp-meta {}
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .exp-org {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+  .exp-content {}
+  .exp-role {
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+  }
+  .exp-desc {
+    font-size: 1rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem;
+  }
+  .exp-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 10px;
+    background: var(--paper-3);
+    color: var(--ink-2);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--paper-2); }
+  .pub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+  }
+  .pub-card {
+    background: var(--paper-2);
+    padding: 2.5rem;
+    transition: background 0.2s;
+  }
+  .pub-card:hover { background: var(--paper); }
+  .pub-type {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .pub-title {
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+  .pub-venue {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--ink-3);
+    margin-bottom: 1rem;
+  }
+  .pub-desc {
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--paper); }
+  .edu-list { display: flex; flex-direction: column; gap: 0; }
+  .edu-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    align-items: start;
+  }
+  .edu-item:first-child { border-top: 0.5px solid var(--rule); }
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-3);
+    letter-spacing: 0.08em;
+    padding-top: 4px;
+  }
+  .edu-degree {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+  .edu-inst {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--paper-2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .skill-block {}
+  .skill-category {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-2);
+    padding: 0.35rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-list li::before {
+    content: '—';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6rem;
+  }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-num { color: var(--gold); }
+  #contact .section-header { border-color: rgba(245,242,237,0.15); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+  }
+  .contact-left p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: rgba(245,242,237,0.75);
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 0.5px solid rgba(245,242,237,0.15);
+    text-decoration: none;
+    color: var(--paper);
+    font-size: 1rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.4);
+    min-width: 80px;
+  }
+  .contact-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-availability {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .contact-open {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+    color: var(--paper);
+  }
+  .contact-interests {
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .interest-item {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(245,242,237,0.5);
+    padding: 0.5rem 0;
+    border-bottom: 0.5px solid rgba(245,242,237,0.1);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 0.5px solid rgba(245,242,237,0.1);
+    padding: 1.5rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(245,242,237,0.3);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 2rem; }
+    .hero-right { padding: 2rem 2rem 3rem; border-top: 0.5px solid var(--rule); }
+    section { padding: 4rem 2rem; }
+    #contact { padding: 4rem 2rem; }
+    footer { padding: 1.5rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    .pub-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-name { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Akash M S</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left fade-in">
+    <p class="hero-eyebrow">PhD Economist · UGC-NET · Bangalore</p>
+    <h1 class="hero-name">Akash<br><em>M S</em></h1>
+    <p class="hero-title">Assistant Professor of Economics<br>Public Finance · Gender Economics · Policy Research</p>
+    <div class="hero-tags">
+      <span class="tag">PhD Economics</span>
+      <span class="tag">UGC-NET</span>
+      <span class="tag">Public Finance</span>
+      <span class="tag">Gender Economics</span>
+      <span class="tag">Econometrics</span>
+      <span class="tag">AI & Economics</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#research" class="btn-primary">View Research</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right fade-in">
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3<sup>+</sup></div>
+        <div class="hero-stat-label">Years teaching</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">120<sup>+</sup></div>
+        <div class="hero-stat-label">Students per semester</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5<sup>+</sup></div>
+        <div class="hero-stat-label">Certifications</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1</div>
+        <div class="hero-stat-label">Peer-reviewed publication</div>
+      </div>
+    </div>
+    <p class="hero-quote">"Bridging economic theory and lived policy realities — with a focus on gender equity and public finance in India."</p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+  </div>
+  <div class="about-grid fade-in">
+    <div class="about-body">
+      <p>I am an economist and educator with a <strong>PhD from Bengaluru City University (2025)</strong>, specialising in public finance, gender economics, and economic policy analysis. My research examines economic participation in local self-government in India — published work that sits at the intersection of institutional economics and gender equity.</p>
+      <p>At <strong>Jain (Deemed-to-be University)</strong>, I design and deliver undergraduate and postgraduate courses in Microeconomics, Macroeconomics, Mathematical Economics, and Public Finance — building curricula that connect theory to India's evolving policy landscape. I have held a parallel visiting faculty role at USDC Global (2024–26) and earlier worked as a subject matter expert at Chegg, sharpening my ability to break complex economic concepts into structured, learnable content.</p>
+      <p>On the research and analytics side, I work with <strong>IBM SPSS and qualitative methods</strong>, have contributed pre-budget analysis through Arthasankalpam, and am building active expertise at the intersection of <strong>AI tools and economic research</strong>. UGC-NET qualified.</p>
+      <p>Open to Assistant Professor roles at research-active institutions, liberal arts universities, and policy schools — particularly where public finance, gender studies, or applied econometrics feature in the curriculum.</p>
+    </div>
+    <div class="about-sidebar">
+      <div class="sidebar-block">
+        <p class="sidebar-label">Location</p>
+        <p class="sidebar-item">Bangalore, Karnataka</p>
+        <p class="sidebar-item">Originally from Palakkad, Kerala</p>
+      </div>
+      <div class="sidebar-block">
+        <p class="sidebar-label">Research Interests</p>
+        <p class="sidebar-item">Gender Economics</p>
+        <p class="sidebar-item">Public Finance & Policy</p>
+        <p class="sidebar-item">Local Self-Government</p>
+        <p class="sidebar-item">Mathematical Economics</p>
+        <p class="sidebar-item">AI & Economic Research</p>
+      </div>
+      <div class="sidebar-block">
+        <p class="sidebar-label">Qualifications</p>
+        <p class="sidebar-item">UGC-NET Qualified</p>
+        <p class="sidebar-item">PhD (2025)</p>
+        <p class="sidebar-item">M.A. Economics — University of Madras</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-list">
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <p class="exp-date">Dec 2022 — Present</p>
+        <p class="exp-org">Jain (Deemed-to-be University), Bangalore</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Assistant Professor of Economics</h3>
+        <p class="exp-desc">Design and deliver undergraduate and postgraduate courses in Microeconomics, Macroeconomics, Mathematical Economics, and Public Finance. Develop active learning curricula connecting economic theory to Indian policy contexts. Provide academic mentorship and research guidance to students. Conduct and publish independent research in gender economics and public finance.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Curriculum Design</span>
+          <span class="exp-tag">Public Finance</span>
+          <span class="exp-tag">Mathematical Economics</span>
+          <span class="exp-tag">Research Supervision</span>
+          <span class="exp-tag">UG & PG Teaching</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <p class="exp-date">Jan 2024 — Jan 2026</p>
+        <p class="exp-org">USDC Global, Bengaluru</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Visiting Faculty</h3>
+        <p class="exp-desc">Delivered specialised economics modules as visiting faculty, extending teaching across institutions while maintaining research engagement.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Visiting Faculty</span>
+          <span class="exp-tag">Microeconomics</span>
+          <span class="exp-tag">Macroeconomics</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <p class="exp-date">Dec 2020 — Dec 2022</p>
+        <p class="exp-org">Chegg India</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Subject Matter Expert — Economics</h3>
+        <p class="exp-desc">Produced structured, step-by-step explanations of undergraduate economics concepts — Microeconomics, Macroeconomics, Econometrics, and Mathematical Economics — for a global student platform. Developed a sharp ability to translate complex theory into accessible, learnable content.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Econometrics</span>
+          <span class="exp-tag">Content Development</span>
+          <span class="exp-tag">Economics Communication</span>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-meta">
+        <p class="exp-date">Jul 2022 — Dec 2022</p>
+        <p class="exp-org">TutorBin</p>
+      </div>
+      <div class="exp-content">
+        <h3 class="exp-role">Economics Tutor</h3>
+        <p class="exp-desc">Provided one-on-one and group tutoring in economics to university students, covering quantitative methods and core economic theory.</p>
+        <div class="exp-tags">
+          <span class="exp-tag">Tutoring</span>
+          <span class="exp-tag">Quantitative Methods</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Research & Publications</h2>
+  </div>
+  <div class="pub-grid fade-in">
+    <div class="pub-card">
+      <p class="pub-type">Journal Article · Published</p>
+      <h3 class="pub-title">Empowering Through Equality: A Gender Perspective of Economic Participation in Local Self-Government in India</h3>
+      <p class="pub-venue">Peer-reviewed publication</p>
+      <p class="pub-desc">Examines the economic dimensions of gender participation within local self-government institutions in India. Analyses how structural and institutional factors shape women's economic agency at the grassroots level, contributing to the literature on gender equity, public finance, and decentralised governance.</p>
+    </div>
+    <div class="pub-card">
+      <p class="pub-type">Policy Analysis · Pre-Budget</p>
+      <h3 class="pub-title">Arthasankalpam: A Pre-Budget Analysis</h3>
+      <p class="pub-venue">Budget policy contribution</p>
+      <p class="pub-desc">Contributed economic analysis as part of the Arthasankalpam pre-budget exercise — examining fiscal priorities, public expenditure patterns, and policy implications ahead of the budget cycle. Applied public finance frameworks to assess allocative efficiency and equity dimensions.</p>
+    </div>
+    <div class="pub-card">
+      <p class="pub-type">Policy Paper · Gender Budgeting</p>
+      <h3 class="pub-title">Gender Budgeting as a Tool for Sustainability and Innovative Practices: An Economics Analysis</h3>
+      <p class="pub-venue">Economics policy analysis</p>
+      <p class="pub-desc">Explores gender-responsive budgeting as a mechanism for achieving sustainable economic development. Analyses how integrating gender perspectives into fiscal planning enhances allocative efficiency and social equity outcomes.</p>
+    </div>
+    <div class="pub-card">
+      <p class="pub-type">Working Area · Emerging Research</p>
+      <h3 class="pub-title">AI Tools and Economic Research Methodology</h3>
+      <p class="pub-venue">Research in progress</p>
+      <p class="pub-desc">Exploring the intersection of generative AI tools and economic research practice — examining how AI-assisted methods can augment qualitative and quantitative analysis in economics, with applications in policy research and academic pedagogy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-list">
+    <div class="edu-item fade-in">
+      <p class="edu-year">2025</p>
+      <div>
+        <h3 class="edu-degree">Doctor of Philosophy (PhD) — Economics</h3>
+        <p class="edu-inst">Bengaluru City University</p>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <p class="edu-year">2017 — 2019</p>
+      <div>
+        <h3 class="edu-degree">Master of Arts — Economics</h3>
+        <p class="edu-inst">University of Madras</p>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <p class="edu-year">2014 — 2017</p>
+      <div>
+        <h3 class="edu-degree">Bachelor of Arts — Economics</h3>
+        <p class="edu-inst">Government Victoria College, Palakkad</p>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <p class="edu-year">2012 — 2014</p>
+      <div>
+        <h3 class="edu-degree">Plus Two — Business & Commerce</h3>
+        <p class="edu-inst">Kendriya Vidyalaya</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Skills & Certifications</h2>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-block">
+      <p class="skill-category">Teaching & Pedagogy</p>
+      <ul class="skill-list">
+        <li>Curriculum Design</li>
+        <li>Undergraduate Teaching</li>
+        <li>Postgraduate Teaching</li>
+        <li>Research Supervision</li>
+        <li>Academic Mentorship</li>
+        <li>Event Planning</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Research & Analysis</p>
+      <ul class="skill-list">
+        <li>Qualitative Research</li>
+        <li>IBM SPSS</li>
+        <li>Data Analysis</li>
+        <li>Gender Economics</li>
+        <li>Public Finance Analysis</li>
+        <li>Pre-Budget Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-block">
+      <p class="skill-category">Certifications</p>
+      <ul class="skill-list">
+        <li>UGC-NET Qualified</li>
+        <li>Excel Basics for Data Analysis</li>
+        <li>Introduction to Data Analytics</li>
+        <li>Research with Generative AI Tools</li>
+        <li>Gender Budgeting Analysis</li>
+        <li>Arthasankalpam Pre-Budget</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Contact</h2>
+  </div>
+  <div class="contact-grid fade-in">
+    <div class="contact-left">
+      <p>I am open to academic positions, research collaborations, policy consulting engagements, and speaking invitations in the areas of public finance, gender economics, and applied econometrics.</p>
+      <a href="mailto:msakash443@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        msakash443@gmail.com
+      </a>
+      <a href="tel:+919809734820" class="contact-link">
+        <span class="contact-link-label">Phone</span>
+        +91 98097 34820
+      </a>
+      <a href="https://www.linkedin.com/in/akash-ms-0a7726222" target="_blank" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        linkedin.com/in/akash-ms-0a7726222
+      </a>
+      <a href="#" class="contact-link">
+        <span class="contact-link-label">Location</span>
+        Bangalore, Karnataka, India
+      </a>
+    </div>
+    <div class="contact-right">
+      <p class="contact-availability">Currently open to</p>
+      <p class="contact-open">Assistant Professor<br>positions & research<br>collaborations</p>
+      <div class="contact-interests">
+        <p class="interest-item">— Research-active universities</p>
+        <p class="interest-item">— Liberal arts institutions</p>
+        <p class="interest-item">— Policy schools & think tanks</p>
+        <p class="interest-item">— Public finance & gender studies depts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Akash M S — PhD Economist, Assistant Professor</p>
+  <p>Bangalore, India · msakash443@gmail.com</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
